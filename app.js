@@ -32,7 +32,7 @@ function zones(){
  $('zone').innerHTML='<option value="">全部片区</option>'+list.map(z=>'<option>'+esc(z)+'</option>').join('');
 }
 function status(h){
- if(/疑似|另一平台|挂牌相似|跨平台|61.63㎡/.test(h.note)||h.note.includes('可能与'))return ['疑似重复','warn'];
+ if(/疑似|另一平台|挂牌相似|跨平台|另有同面积/.test(h.note)||h.note.includes('可能与'))return ['疑似重复','warn'];
  if(h.floor.includes('冲突')||h.con.includes('不一致'))return ['信息冲突','warn'];
  if(h.size<45)return ['核实两卧','warn'];
  if(h.tag.includes('已核验'))return [h.tag.includes('房本')?'平台核房本':'平台核备案',''];
