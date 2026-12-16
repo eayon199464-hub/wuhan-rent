@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fa"><title>江城找房 · 武汉整租两居</title>
+<meta name="description" content="按租金、片区和首笔租押筛选武汉汉阳、经开整租两居，查看每套优缺点、更新日期和原始挂牌。">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap line"><a class="brand" href="./"><img src="icon.svg" alt="">江城找房</a><div class="line actions">
+<button id="info">数据说明</button><button id="qr">手机看房</button><button id="fav" aria-pressed="false"><span id="star"></span>收藏 <b id="num">0</b></button></div></div></header>
+<main class="wrap">
+<section class="banner"><div class="title"><span class="eyebrow">武汉 · 汉阳 / 经开</span><h1>整租两居清单</h1><p id="asof">正在载入公开挂牌…</p></div></section>
+<section id="filters" aria-label="筛选房源">
+<div class="filter"><strong>区域</strong><div class="options" id="area"></div><select id="zone" aria-label="选择片区"></select></div>
+<div class="filter"><strong>月租</strong><div class="options" id="price"></div><div class="range"><input id="low" type="number" min="0" inputmode="numeric" placeholder="最低" aria-label="最低租金"><i>–</i><input id="high" type="number" min="0" inputmode="numeric" placeholder="最高" aria-label="最高租金"><span>元</span></div></div>
+<div class="filter"><strong>更多</strong><div class="options" id="more"></div><button id="clear">重置筛选</button></div>
+</section>
+<div class="toolbar"><h2 id="count" aria-live="polite"></h2><div class="tools"><label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><input id="keyword" type="search" placeholder="搜小区、片区" aria-label="小区或片区"></label><select id="sort" aria-label="排序"><option value="date">最近更新</option><option value="asc">租金从低到高</option><option value="desc">租金从高到低</option><option value="size">面积从大到小</option><option value="cash">首笔租押最低</option></select></div></div>
+<div id="grid"></div><div id="empty" hidden></div>
+<footer>挂牌价格与房态以发布方最新回复为准。收藏、备注和进度只保存在当前浏览器。<br><a href="https://github.com/eayon199464-hub/wuhan-rent" target="_blank" rel="noopener">GitHub</a>　·　<button id="explain">查看来源与筛选规则</button></footer>
+</main>
+<dialog id="box" aria-labelledby="heading"><button aria-label="关闭" id="close">×</button><div id="body"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
